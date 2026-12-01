@@ -247,6 +247,9 @@ class SQLiteManager:
     def consult_wishlist_item(self, game_id, wishlist_id):
         return self._read("""SELECT * FROM wishlist_items WHERE wishlist_id = ? AND game_id = ?""", (wishlist_id, game_id))
 
+    def count_wishlist_item(self, wishlist_id):
+        return self._read("""SELECT COUNT(*) FROM wishlist_items WHERE wishlist_id = ?""", (wishlist_id,))[0]
+
     def consult_all_wishlist_items(self, wishlist_id):
         return self._read_all("""SELECT games.game_id, game_title, last_update_price, alert_rule_type, threshold, lowest_known_price, last_update_cut FROM games INNER JOIN wishlist_items ON games.game_id = wishlist_items.game_id WHERE wishlist_items.wishlist_id = ?""",
                               (wishlist_id,))

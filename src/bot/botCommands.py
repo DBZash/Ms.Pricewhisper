@@ -7,6 +7,7 @@
 
 import discord
 from api.queryManager import QueryManager
+from bot import botConstants
 from exception.badstatus import BadStatusException
 from exception.invalidparam import InvalidParamException
 from exception.toomanyrequests import TooManyRequestsException
@@ -34,7 +35,6 @@ def init_commands(client, guild, query_manager : QueryManager):
             await interaction.response.send_message("Psst... Seems like I can't find this game")
         finally:
             if query_manager.alive():
-                print ("Welp... That was awkward")
                 await query_manager.stop()
 
     async def _resolve_game_and_wishlist(interaction: discord.Interaction, game: str):
@@ -68,6 +68,10 @@ def init_commands(client, guild, query_manager : QueryManager):
     async def watch(interaction: discord.Interaction, game: str, rule_type: str, threshold: int | None = None):
         async def action():
             game_id, wishlist_id = await _resolve_game_and_wishlist(interaction, game)
+            if sql_manager.count_wishlist_item(wishlist_id=wishlist_id) >= botConstants.MAX_ITEM:
+                interaction.response.send_message()
+                raise ValueError("Sorry but you've already reached the maximum number of items I can track for you.\n"
+                                 "Consider deleting one and I might just track this one.")
             sql_manager.create_wishlist_item(game_id=game_id, wishlist_id=wishlist_id, alert_rule_type=rule_type, threshold=threshold)
             await interaction.response.send_message("Okay, I'll keep an eye out for you!")
         await _safe_execute(interaction, action)
