@@ -9,10 +9,11 @@
 
 ## Things I might add in the future if I feel like it
 
-1. Scheduling protocol so you can receive automated reminder (w/ config.py the process's constants)
+1. Scheduling protocol so you can receive automated reminder (w/ config.py : the process's constants)
 2. Free Games Giveaway notifications
 3. Backup api for deals (maybe GGDeals)
 4. Documentation
 
 ### Credits
+
 <span> ZUE Jack-Arthur (DBZash) </span>
