@@ -46,7 +46,7 @@ game_title        TEXT      NOT NULL,
 target_store      TEXT      NOT NULL,
 url               TEXT      NOT NULL,
 end_date          DATETIME
-)
+);
 
 -- INDEX:
 CREATE INDEX idx_wishlist_items_wishlist_id ON wishlist_items(wishlist_id);

@@ -1,5 +1,5 @@
 # Ms.Pricewhisper
-<p> Ms.Pricewhisper is a little Discord bot that watches game prices so you don't have to. Just give it a title, and it will tell you where it is the cheapest among authorized reseller. </p>
+<p> Ms.Pricewhisper is a little Discord bot that watches game prices so you don't have to. Just give it a title, and it will tell you where it is the cheapest among authorized resellers. </p>
 
 <p>If you don't like asking for games one by one, you can give it up to 50 games to track with your own conditions as part of your "wishlist". It will be able to give you reports on the lot of them.</p>
 
