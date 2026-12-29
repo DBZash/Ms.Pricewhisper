@@ -40,6 +40,14 @@ CHECK (
 PRIMARY KEY (game_id, wishlist_id)
 );
 
+CREATE TABLE giveaway_items (
+giveaway_id       INT       PRIMARY KEY,
+game_title        TEXT      NOT NULL,
+target_store      TEXT      NOT NULL,
+url               TEXT      NOT NULL,
+end_date          DATETIME
+)
+
 -- INDEX:
 CREATE INDEX idx_wishlist_items_wishlist_id ON wishlist_items(wishlist_id);
 CREATE INDEX idx_wishlists_user ON wishlists(user_id);

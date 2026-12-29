@@ -69,7 +69,6 @@ def init_commands(client, guild, query_manager : QueryManager):
         async def action():
             game_id, wishlist_id = await _resolve_game_and_wishlist(interaction, game)
             if sql_manager.count_wishlist_item(wishlist_id=wishlist_id) >= botConstants.MAX_ITEM:
-                interaction.response.send_message()
                 raise ValueError("Sorry but you've already reached the maximum number of items I can track for you.\n"
                                  "Consider deleting one and I might just track this one.")
             sql_manager.create_wishlist_item(game_id=game_id, wishlist_id=wishlist_id, alert_rule_type=rule_type, threshold=threshold)
