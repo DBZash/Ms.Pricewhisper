@@ -39,7 +39,7 @@ def meet_rule_condition(game_data) -> bool:
     rule = game_data[3]
     match rule:
         case 'minimum_cut':
-            return game_data[4] < game_data[6]
+            return game_data[4] <= game_data[6]
         case 'below':
             return game_data[4] > game_data[2]
         case _:

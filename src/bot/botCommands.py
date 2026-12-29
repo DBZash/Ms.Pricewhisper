@@ -19,13 +19,12 @@ def init_commands(client, guild, query_manager : QueryManager):
     sql_manager = SQLiteManager()
 
     async def _safe_execute(interaction: discord.Interaction, action_func):
-        """Encapsulates common error handling and query_manager cleanup."""
+        """Encapsulates common error handling."""
         try:
+            print(f"Start of interaction with {interaction.user.id}")
             sql_manager.update_user(interaction.user.id, interaction.user.name)
             await action_func()
-        except TooManyRequestsException as e:
-            await interaction.response.send_message(e.prompt())
-        except InvalidParamException as e:
+        except (TooManyRequestsException, InvalidParamException) as e:
             await interaction.response.send_message(e.prompt())
         except ValueError as e:
             await interaction.response.send_message(str(e))
@@ -34,8 +33,7 @@ def init_commands(client, guild, query_manager : QueryManager):
         except IndexError:
             await interaction.response.send_message("Psst... Seems like I can't find this game")
         finally:
-            if query_manager.alive():
-                await query_manager.stop()
+            print(f"End of interaction with {interaction.user.id}")
 
     async def _resolve_game_and_wishlist(interaction: discord.Interaction, game: str):
         """Handles user update and resolves game_id and wishlist_id.
@@ -48,6 +46,9 @@ def init_commands(client, guild, query_manager : QueryManager):
             game_id = api_data[0]["id"]
             game_title = api_data[0]["title"]
             await query_manager.price_lookup(game_ids=[game_id], game_titles=[game_title])
+
+            if sql_manager.consult_game(game_id) is None:
+                raise ValueError(f"Psst... I couldn't get a price for {game_title}, so I didn't save it.")
 
         return game_id, wishlist_id
 
@@ -68,7 +69,8 @@ def init_commands(client, guild, query_manager : QueryManager):
     async def watch(interaction: discord.Interaction, game: str, rule_type: str, threshold: int | None = None):
         async def action():
             game_id, wishlist_id = await _resolve_game_and_wishlist(interaction, game)
-            if sql_manager.count_wishlist_item(wishlist_id=wishlist_id) >= botConstants.MAX_ITEM:
+            is_new = sql_manager.consult_wishlist_item(game_id, wishlist_id) is None
+            if is_new and sql_manager.count_wishlist_item(wishlist_id=wishlist_id) >= botConstants.MAX_ITEM:
                 raise ValueError("Sorry but you've already reached the maximum number of items I can track for you.\n"
                                  "Consider deleting one and I might just track this one.")
             sql_manager.create_wishlist_item(game_id=game_id, wishlist_id=wishlist_id, alert_rule_type=rule_type, threshold=threshold)

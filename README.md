@@ -3,7 +3,7 @@
 
 <p>If you don't like asking for games one by one, you can give it up to 50 games to track with your own conditions as part of your "wishlist". It will be able to give you reports on the lot of them.</p>
 
-Here's an exemple from my own server for your trouble (prices might be outdated by the time you check)
+Here's an example from my own server for your trouble (prices might be outdated by the time you check)
 ```
 /watch game: Dispatch rule_type: below threshold: 24
 ```
@@ -22,11 +22,11 @@ or if you just want a regular check
 
 ## Disclaimer
 
-<p> It's more of a fun/educational project for me than anything else, don't expect massive updates or heavy support. I work on it to jog my API and SQLite knowledge in my spare time if and when I fee like it, but as things stand it can still already be pretty useful!</p>
+<p> It's more of a fun/educational project for me than anything else, don't expect massive updates or heavy support. I work on it to jog my API and SQLite knowledge in my spare time if and when I feel like it, but as things stand it's already pretty useful!</p>
 
 <p>You can expand on it or make it your own by furnishing your own environment variables</p>
 
-```python
+```dotenv
 BOT_TOKEN="???"
 SERVER_ID="???"
 ITAD_API_KEY="???"
@@ -35,13 +35,13 @@ DB_PATH="???"
 
 ## Requirements
 - [Discord.py](https://pypi.org/project/discord.py/)
-- [Python-doteven](https://pypi.org/project/python-dotenv/)
+- [python-dotenv](https://pypi.org/project/python-dotenv/)
 
 ## APIs Used
-- [IsthereAnydeal](https://isthereanydeal.com/apps/)
+- [IsThereAnyDeal](https://isthereanydeal.com/apps/)
 - [GamerPower](https://www.gamerpower.com/api-read) -- Not fully implemented yet
 
-## What  next?
+## What's next?
 
 <p> Since I'm pretty much done with what I wanted to do with this bot at first but don't really feel dropping it just yet, I'm thinking about adding a "free games giveaway" notification protocol. I already have a promising API for it in mind (see above).
 

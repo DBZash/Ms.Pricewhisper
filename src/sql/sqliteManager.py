@@ -104,12 +104,7 @@ class SQLiteManager:
         :return: A tuple containing, in order, the game_title and game_id as known by the database,
         if not found then return None
         """
-        reformated_titles = Util.title_formatting(title)
-        for formated_title in reformated_titles:
-            query_data = self._read("""SELECT game_title, game_id FROM games WHERE game_title = ?""", (formated_title,))
-            if query_data is not None:
-                return query_data
-        return None
+        return self._read("""SELECT game_title, game_id FROM games WHERE game_title = ? COLLATE NOCASE""",(title.strip(),),)
 
     def last_update_is_fresh(self, game_id):
         data = self.consult_game(game_id)
@@ -157,7 +152,7 @@ class SQLiteManager:
                 else:
                     self.update_game(game_id, url, price, cut, shop, voucher)
             case _:
-                raise UnknownProviderException
+                raise UnknownProviderException(provider)
 
     def game_to_string(self, game_id, form='fast'):
         data = self.consult_game(game_id)
