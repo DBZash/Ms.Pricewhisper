@@ -1,8 +1,8 @@
 """@file sqliteManager.py
 @brief SQLiteManager class
 @author DBZash
-@date 2026-10-23
-@version 0.4.0
+@date 2026-12-31
+@version 0.4.5
 """
 
 import os
@@ -209,13 +209,19 @@ class SQLiteManager:
         except sqlite3.IntegrityError: # <-- During runtime, reached if the item already exists even though the rest was verified, then we simply try to update the rule
             self.update_wishlist_item_rule(game_id, wishlist_id, alert_rule_type, threshold)
 
+    def notified_item_flag(self, game_id, wishlist_id, last_notified_price):
+        self._execute("""UPDATE wishlist_items SET last_notified_price = ?, last_notified_at = ?, WHERE game_id = ? AND wishlist_id = ?""",
+                      (last_notified_price, datetime.now(), game_id, wishlist_id))
     async def filtering_by_rule(self, user_id):
         lines = []
-        data = self.consult_all_wishlist_items(self.get_wishlist_id_from_user(user_id=user_id)[0])
+        wishlist_id = self.get_wishlist_id_from_user(user_id=user_id)[0]
+        data = self.consult_all_wishlist_items(wishlist_id)
         for game in data:
             game_id = game[0]
+            last_update_price = game[2]
             if Util.meet_rule_condition(game_data=game):
                 lines.append(self.game_to_string(game_id=game_id, form='full'))
+                self.notified_item_flag(game_id=game_id, wishlist_id=wishlist_id, last_notified_price=last_update_price)
         if lines:
             return "\n".join(lines)
         return "Huh-Oh, it seems like nothing matches your rules yet"
@@ -227,10 +233,6 @@ class SQLiteManager:
         else:
             self._execute("""UPDATE wishlist_items SET alert_rule_type = ?, threshold = NULL, last_updated_at = ? WHERE game_id = ? AND wishlist_id = ?""",
                           (alert_rule_type, datetime.now(), game_id, wishlist_id))
-
-    def notified_item_flag(self, game_id, wishlist_id, last_notified_price, last_notified_at):
-        self._execute("""UPDATE wishlist_items SET last_notified_price = ?, last_notified_at = ?, last_updated_at = ? WHERE game_id = ? AND wishlist_id = ?""",
-                      (last_notified_price, last_notified_at, datetime.now(), game_id, wishlist_id))
 
     def delete_wishlist_item(self, game_id, wishlist_id):
         if self._read("""SELECT COUNT(game_id) FROM wishlist_items WHERE wishlist_id = ? AND game_id = ?""", (wishlist_id, game_id))[0] > 0:
@@ -258,9 +260,10 @@ class SQLiteManager:
         wishlist_id = wishlist_data[0]
         if game_data is not None:
             game_id = game_data[1]
+            game_title = game_data[0]
         else:
             game_id = None
-        return game_id, wishlist_id
+        return game_id, wishlist_id, game_title
 
     def resolve_wishlist_items_identifiers(self, usr_id):
         data = self.consult_all_wishlist_items(self.get_wishlist_id_from_user(usr_id)[0])
@@ -273,3 +276,39 @@ class SQLiteManager:
             game_titles.append(item[1])
 
         return game_ids, game_titles
+
+    def insert_giveaway(self,giveaway_id : int, title : str, store : str, url : str, end_date : str | None) -> None:
+        if not end_date or end_date == "N/A":
+            self._execute("""INSERT INTO giveaway_items (giveaway_id, game_title, target_store, url) VALUES (?, ?, ?, ?) """,
+                (giveaway_id, title, store, url))
+        else:
+            date = datetime.strptime(end_date, "%Y-%m-%d %H:%M:%S")
+            self._execute("""INSERT INTO giveaway_items (giveaway_id, game_title, target_store, url, end_date) VALUES (?, ?, ?, ?, ?)""",
+                (giveaway_id, title, store, url, date.isoformat(sep=" ")))
+
+    def delete_giveaways(self, giveaway_ids: set[int] | None = None) -> None:
+        if not giveaway_ids:
+            self._execute("DELETE FROM giveaway_items")
+            return
+
+        marks = ", ".join("?" for _ in giveaway_ids)
+        query = f"DELETE FROM giveaway_items WHERE giveaway_id IN ({marks})"
+        self._execute(query, tuple(giveaway_ids))
+
+    def consult_giveaways(self, giveaway_id : int | None = None) -> dict[int, dict]:
+        request = """SELECT * FROM giveaway_items"""
+        if giveaway_id is not None:
+            row = self._read(request + """ WHERE giveaway_id = ?""", (giveaway_id,))
+            data = [row] if row is not None else []
+        else:
+            data = self._read_all(request)
+
+        game_per_id = {}
+        for game in data:
+            game_per_id[game[0]] = {
+                "title": game[1],
+                "store": game[2],
+                "url": game[3],
+                "end_date": game[4] if game[4] is not None else "N/A",
+            }
+        return game_per_id

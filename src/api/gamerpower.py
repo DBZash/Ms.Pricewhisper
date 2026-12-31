@@ -2,9 +2,10 @@
 @file gamerpower.py
 @brief Communication with GamerPower api
 @author DBZash
-@date 2026-12-29
-@version 0.1.0
+@date 2026-12-31
+@version 0.2.0
 """
+import re
 
 class GamerPower:
 
@@ -12,6 +13,10 @@ class GamerPower:
 
     def __init__(self):
         pass
+
+    @staticmethod
+    def get_title_pattern():
+        return re.compile(r"^(?P<title>.+?)\s*\((?P<platform>[^()]+)\)(?:\s*Giveaway)?$", re.IGNORECASE)
 
     def get_base_url(self):
         return self.base_url

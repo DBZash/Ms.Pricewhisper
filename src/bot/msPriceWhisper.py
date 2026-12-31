@@ -2,13 +2,11 @@
 @file msPriceWhisper.py
 @brief MissPriceWhisper class and initialization
 @author DBZash
-@date 2026-12-29
-@version 0.3.0
+@date 2026-12-31
+@version 0.3.1
 """
 
 import os
-
-from discord.ext import commands
 from dotenv import load_dotenv
 from bot.botCommands import *
 
@@ -56,7 +54,7 @@ def run():
         if bot_token is None:
             raise Exception("BOT_TOKEN not defined")
 
-        init_commands(client, guild, query_manager=query_manager)
+        init_commands(client, guild=guild, query_manager=query_manager)
         client.run(bot_token)
     finally:
         sql_manager.close()
