@@ -6,7 +6,7 @@
 @version 0.1.0
 """
 
-from botValues import *
+from bot.botValues import *
 
 async def send_long(send_order, text, limit=MAX_CHARACTERS):
     chunk = ""

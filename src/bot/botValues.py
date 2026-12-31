@@ -10,7 +10,6 @@
 MAX_ITEMS = 50
 MAX_CHARACTERS = 2000
 TASK_LOOP_TIME = 6
-RESTART_TIME = 1800
 
 #--- Variables ---#
 deal_channel_id = 0

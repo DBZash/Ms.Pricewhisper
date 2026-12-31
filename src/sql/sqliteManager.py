@@ -210,7 +210,7 @@ class SQLiteManager:
             self.update_wishlist_item_rule(game_id, wishlist_id, alert_rule_type, threshold)
 
     def notified_item_flag(self, game_id, wishlist_id, last_notified_price):
-        self._execute("""UPDATE wishlist_items SET last_notified_price = ?, last_notified_at = ?, WHERE game_id = ? AND wishlist_id = ?""",
+        self._execute("""UPDATE wishlist_items SET last_notified_price = ?, last_notified_at = ? WHERE game_id = ? AND wishlist_id = ?""",
                       (last_notified_price, datetime.now(), game_id, wishlist_id))
     async def filtering_by_rule(self, user_id):
         lines = []
@@ -287,7 +287,7 @@ class SQLiteManager:
                 (giveaway_id, title, store, url, date.isoformat(sep=" ")))
 
     def delete_giveaways(self, giveaway_ids: set[int] | None = None) -> None:
-        if not giveaway_ids:
+        if giveaway_ids is None:
             self._execute("DELETE FROM giveaway_items")
             return
 
