@@ -60,7 +60,10 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
                 message = (_giveaway_message_builder(giveaways_data=api_data, keyset=new_keys, set_type="new")
                            + _giveaway_message_builder(giveaways_data=api_data, keyset=kept_keys, set_type="kept"))
                 channel = client.get_channel(deal_channel_id)
-                await send_long(channel.send, message)
+                await send_long(
+                    lambda chunk: channel.send(chunk, suppress_embeds=True),
+                    message
+                )
 
 
         except Exception as e:

@@ -95,14 +95,20 @@ def init_commands(client : commands.Bot, guild : discord.Object, query_manager :
             usr_id = interaction.user.id
             game_ids, game_titles = sql_manager.resolve_wishlist_items_identifiers(usr_id=usr_id)
             await query_manager.price_lookup(game_titles, game_ids)
-            await send_long(interaction.followup.send, await sql_manager.filtering_by_rule(user_id=usr_id))
+            await send_long(
+                lambda chunk: interaction.followup.send(chunk, suppress_embeds=True),
+                await sql_manager.filtering_by_rule(user_id=usr_id)
+            )
         await _safe_execute(interaction, action)
 
     @client.tree.command(name="whisperall", description="Ask Ms.Pricewhisper to give you a full report on your watchlist", guild=guild)
     async def whisperall(interaction: discord.Interaction):
         async def action():
             game_ids, game_titles = sql_manager.resolve_wishlist_items_identifiers(usr_id=interaction.user.id)
-            await send_long(interaction.followup.send, await query_manager.price_lookup(game_titles, game_ids))
+            await send_long(
+                lambda chunk: interaction.followup.send(chunk, suppress_embeds=True),
+                await query_manager.price_lookup(game_titles, game_ids)
+            )
         await _safe_execute(interaction, action)
 
     @client.tree.command(name="clear", description="Ask Ms.Pricewhisper to clear your watchlist", guild=guild)
