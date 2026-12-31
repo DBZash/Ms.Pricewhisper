@@ -121,24 +121,35 @@ class QueryManager:
 
 #Giveaways
 
-    async def fetch_giveaways_data(self) -> dict:
+    def _parse_title(self, raw_title: str) -> tuple[str, str | None]:
+        match = self.gamerPower.get_title_pattern().match(raw_title.strip())
+        if match:
+            return match.group("title").strip(), match.group("platform").strip()
+        # Fallback if there are no parentheses in the title, very unlikely
+        return raw_title.strip(), None
+
+    async def fetch_giveaways_data(self) -> dict[int, dict]:
         if not self.alive(): await self.start()
         async with self._use().get(
-            self.gamerPower.get_base_url()
+            self.gamerPower.get_pc_games()
         ) as response:
             if response.status != 200:
                 if response.status == 201:
-                    return {-1 : None} #There's no deal, no need to analyze down the line
+                    return {-1 : {}} #There's no deal, no need to analyze down the line
                 else:
                     raise BadStatusException("Seems like I couldn't join the API -> ", response.status)
             data = await response.json()
             try:
-                wanted_fields = ["title", "open_giveaway_url", "end_date"]
-                game_per_id = {
-                    game["id"] : {key: game[key] for key in wanted_fields}
-                    for game in data
-                }
+                game_per_id = {}
+                for game in data:
+                    clean_title, platform = self._parse_title(game.get("title", ""))
+                    game_per_id[game["id"]] = {
+                        "title": clean_title,
+                        "store": platform,
+                        "url": game.get("open_giveaway_url"),
+                        "end_date": game.get("end_date"),
+                    }
                 return game_per_id
             except Exception as err:
                 print(err)
-                return {} #Empty to keep the process going
+                return {} #Empty to keep the process going WHILE signaling that something went wrong
