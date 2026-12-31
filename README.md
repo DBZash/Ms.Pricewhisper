@@ -7,7 +7,7 @@ Here's an example from my own server for your trouble (prices might be outdated 
 ```
 /watch game: Dispatch rule_type: below threshold: 24
 ```
-> Okay, I'll keep an eye out for you!
+> Got it, I'll keep an eye out on prices for **Dispatch** just for you 🤭 !
 ```
 > /whisper
 ```
@@ -19,6 +19,10 @@ or if you just want a regular check
 /check game: Split Fiction
 ```
 > [Split Fiction](https://itad.link/01956c30-7295-7026-a86a-999d0fe9d73b/?app=wrw1eb) is currently **€29.99** (40% off) at Epic Game Store
+
+## Free game giveaways
+
+<p> It also keeps an eye out for free PC games. Every 6 hours it checks for giveaways, and when something new shows up it posts it in the channel of your choice, along with the ones you can still redeem. No command needed, and it can ping a role if you want it to.</p>
 
 ## Disclaimer
 
@@ -34,6 +38,7 @@ DB_PATH="???"
 GIVEAWAY_CHANNEL_ID="???"
 GIVEAWAY_ROLE_ID="???"
 ```
+<p><code>GIVEAWAY_CHANNEL_ID</code> is where the giveaways get posted, <code>GIVEAWAY_ROLE_ID</code> is the role to ping (optional, leave the line out if you don't want pings).</p>
 
 ## Requirements
 - [Discord.py](https://pypi.org/project/discord.py/)
@@ -41,11 +46,11 @@ GIVEAWAY_ROLE_ID="???"
 
 ## APIs Used
 - [IsThereAnyDeal](https://isthereanydeal.com/apps/)
-- [GamerPower](https://www.gamerpower.com/api-read) -- Not fully implemented yet
+- [GamerPower](https://www.gamerpower.com/api-read)
 
 ## What's next?
 
-<p> Since I'm pretty much done with what I wanted to do with this bot at first but don't really feel dropping it just yet, I'm thinking about adding a "free games giveaway" notification protocol. I already have a promising API for it in mind (see above).
+<p> The "free games giveaway" notifications I had in mind are now in. Since I don't really feel like dropping the bot just yet, here's what could come next.</p>
 
 ## Things I might add in the future (no promises)
 
