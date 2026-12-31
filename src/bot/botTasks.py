@@ -25,7 +25,7 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
 
         for key in keyset:
             lines.append(f"[{giveaways_data[key]["title"]}]({giveaways_data[key]["url"]}) can be redeemed to play on {giveaways_data[key]["store"]} ")
-            date = giveaways_data[key]["end_date"] != "N/A"
+            date = giveaways_data[key]["end_date"]
             if date != "N/A":
                 lines.append(f"until {date}")
             lines.append(".\n")
@@ -55,7 +55,7 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
                     store=api_data[key]["store"],url=api_data[key]["url"], end_date=api_data[key]["end_date"])
 
             #Decide to message or not
-            if new_keys or lost_keys:
+            if new_keys:
                 message = (_giveaway_message_builder(giveaways_data=api_data, keyset=new_keys, set_type="new")
                            + _giveaway_message_builder(giveaways_data=api_data, keyset=kept_keys, set_type="kept"))
                 channel = client.get_channel(deal_channel_id)
@@ -65,3 +65,9 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
         except Exception as e:
             print(f"{e}\n"
                   f"Task cancelled, I'll try again in {TASK_LOOP_TIME} hours.")
+
+    @giveaways_tasks.before_loop
+    async def before_giveaways():
+        await client.wait_until_ready()  # otherwise the channel may not be found
+
+    return giveaways_tasks

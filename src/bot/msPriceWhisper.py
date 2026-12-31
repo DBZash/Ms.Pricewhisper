@@ -6,9 +6,8 @@
 @version 0.3.1
 """
 
-import os
-from dotenv import load_dotenv
 from bot.botCommands import *
+from bot.botTasks import init_tasks
 
 load_dotenv()
 guild_id = os.getenv("SERVER_ID")
@@ -25,6 +24,7 @@ class MissPriceWhisper(commands.Bot):
     async def setup_hook(self) -> None:
         await self.query_manager.start()  # opens the shared aiohttp session
         await self.sync()
+        init_tasks(self, self.query_manager, SQLiteManager()).start()
 
     async def sync(self):
         try:

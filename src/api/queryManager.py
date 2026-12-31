@@ -131,7 +131,7 @@ class QueryManager:
     async def fetch_giveaways_data(self) -> dict[int, dict]:
         if not self.alive(): await self.start()
         async with self._use().get(
-            self.gamerPower.get_base_url()
+            self.gamerPower.get_pc_games()
         ) as response:
             if response.status != 200:
                 if response.status == 201:

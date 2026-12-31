@@ -16,7 +16,7 @@ class GamerPower:
 
     @staticmethod
     def get_title_pattern():
-        return re.compile(r"^(?P<title>.+?)\s*\((?P<platform>[^()]+)\)(?:\s*Giveaway)?$", re.IGNORECASE)
+        return re.compile(r"^(?P<title>.+?)\s*\((?P<platform>[^()]+)\)(?:\s*(?:Key\s+)?Giveaway)?$", re.IGNORECASE)
 
     def get_base_url(self):
         return self.base_url
