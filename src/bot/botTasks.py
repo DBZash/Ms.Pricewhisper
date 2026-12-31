@@ -3,7 +3,7 @@
 @brief background tasks and reactions of the bot
 @author DBZash
 @date 2026-12-31
-@version 0.1.0
+@version 0.1.3
 """
 
 from discord.ext import tasks, commands
@@ -17,9 +17,10 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
         lines = []
         match set_type:
             case "new":
-                lines.append("**Psst... [insert_role] I have a new wave of giveaways for you :face_with_hand_over_mouth: :**\n")
+                ping = f"<@&{giveaway_role_id}> " if giveaway_role_id else ""
+                lines.append(f"**Psst... {ping}I have a new wave of giveaways for you :face_with_hand_over_mouth: :**\n")
             case "kept":
-                lines.append("\nAlso these ones are still available if you didn't redeemed them yet:\n")
+                lines.append("\nAlso these ones are still available if you haven't redeemed them:\n")
             case _:
                 pass
 
@@ -36,7 +37,7 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
         try:
             api_data = await query_manager.fetch_giveaways_data()
             db_data = sql_manager.consult_giveaways()
-            if db_data == api_data:
+            if not api_data or db_data == api_data:
                 return
             elif -1 in api_data:
                 sql_manager.delete_giveaways()
