@@ -25,10 +25,10 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
                 pass
 
         for key in keyset:
-            lines.append(f"[{giveaways_data[key]["title"]}]({giveaways_data[key]["url"]}) can be redeemed to play on {giveaways_data[key]["store"]} ")
+            lines.append(f"[{giveaways_data[key]["title"]}]({giveaways_data[key]["url"]}) can be redeemed to play on {giveaways_data[key]["store"]}")
             date = giveaways_data[key]["end_date"]
             if date != "N/A":
-                lines.append(f"until {date}")
+                lines.append(f" until {date}")
             lines.append(".\n")
         return "".join(lines)
 
