@@ -1,9 +1,9 @@
 """
-@file main.py
-@brief Main file
-@author DBZash
-@date 2026-10-04
-@version 0.3.0
+@file: main.py
+@brief: Main file
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 import bot.msPriceWhisper as msPriceWhisper

@@ -1,9 +1,9 @@
 """
-@file botTasks.py
-@brief background tasks and reactions of the bot
-@author DBZash
-@date 2026-12-31
-@version 0.1.3
+@file: botTasks.py
+@brief: background tasks and reactions of the bot
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 from discord.ext import tasks, commands

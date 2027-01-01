@@ -1,8 +1,9 @@
-"""@file sqliteUtility.py
-@brief Common utility functions for SQLiteManager
-@author DBZash
-@date 2026-10-23
-@version 0.3.0
+"""
+@file: sqliteUtility.py
+@brief: Common utility functions for SQLiteManager
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 import datetime

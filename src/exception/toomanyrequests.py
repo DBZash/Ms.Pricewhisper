@@ -1,8 +1,9 @@
-"""@file
-@brief class for Too many requests exception
-@author DBZash
-@date 2026-10-12
-@version 0.1.1
+"""
+@file: toomanyrequests.py
+@brief: class for Too many requests exception
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 class TooManyRequestsException(Exception):

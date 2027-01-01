@@ -1,8 +1,9 @@
-"""@file sqliteManager.py
-@brief SQLiteManager class
-@author DBZash
-@date 2026-12-31
-@version 0.4.5
+"""
+@file: sqliteManager.py
+@brief: SQLiteManager class
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 import os
@@ -189,7 +190,7 @@ class SQLiteManager:
             threshold = None
 
         elif type(threshold) is int and threshold > 100:
-            threshold = 100
+            threshold = 100  # Intentional: no game should cost more than €100 even in this economy (also caps % cuts)
 
         elif type(threshold) is int and threshold < 0:
             threshold = 0
@@ -289,6 +290,9 @@ class SQLiteManager:
     def delete_giveaways(self, giveaway_ids: set[int] | None = None) -> None:
         if giveaway_ids is None:
             self._execute("DELETE FROM giveaway_items")
+            return
+
+        if not giveaway_ids:
             return
 
         marks = ", ".join("?" for _ in giveaway_ids)

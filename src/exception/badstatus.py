@@ -1,8 +1,9 @@
-"""@file badstatus.py
-@brief Class for badstatus exception
-@author DBZash
-@date 2026-10-12
-@version 0.1.1
+"""
+@file: badstatus.py
+@brief: Class for bad status exception
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 class BadStatusException(Exception):

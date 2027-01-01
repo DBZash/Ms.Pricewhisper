@@ -1,8 +1,9 @@
-"""@file botCommands.py
-@brief Handling of bot commands
-@author DBZash
-@date 2026-12-31
-@version 0.3.5
+"""
+@file: botCommands.py
+@brief: Handling of bot commands
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 import discord

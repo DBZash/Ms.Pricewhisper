@@ -1,9 +1,9 @@
 """
 @file: queryManager.py
 @brief: Query Manager Class
-@author:DBZash
-@date 2026-10-23
-@version 0.3.0
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 from api.itad import IsThereAnyDeal
