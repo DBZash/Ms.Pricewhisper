@@ -1,9 +1,9 @@
 """
-@file sessionManager.py
-@brief Session manager class
-@author DBZash
-@date 2027-01-01
-@version 1.0.0
+@file: sessionManager.py
+@brief: Session manager class
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 import aiohttp

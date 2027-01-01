@@ -1,17 +1,12 @@
-"""@file sqliteUtility.py
-@brief Common utility functions for SQLiteManager
-@author DBZash
-@date 2026-10-23
-@version 0.3.0
+"""
+@file: sqliteUtility.py
+@brief: Common utility functions for SQLiteManager
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 import datetime
-
-# CONSTANTS
-HOUR = 3600
-FRESH_GAME = 10800
-DAY = 86400
-WEEK = 604800
 
 # FUNCTIONS
 def delta_over_a_target(date1 : datetime.datetime, date2 : datetime.datetime, target : int) -> bool:

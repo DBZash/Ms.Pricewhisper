@@ -1,9 +1,9 @@
 """
-@file gamerpower.py
-@brief Communication with GamerPower api
-@author DBZash
-@date 2026-12-31
-@version 0.2.0
+@file: gamerpower.py
+@brief: Communication with GamerPower api
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 import re
 

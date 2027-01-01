@@ -1,19 +1,17 @@
 """
-@file msPriceWhisper.py
-@brief MissPriceWhisper class and initialization
-@author DBZash
-@date 2026-12-31
-@version 0.3.1
+@file: msPriceWhisper.py
+@brief: MissPriceWhisper class and initialization
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 from bot.botCommands import *
 from bot.botTasks import init_tasks
 
-load_dotenv()
-guild_id = os.getenv("SERVER_ID")
-if guild_id is None:
+if GUILD_ID is None:
     raise Exception("SERVER_ID not defined")
-guild = discord.Object(id=guild_id)
+guild = discord.Object(id=GUILD_ID)
 
 class MissPriceWhisper(commands.Bot):
     """Class responsible for interacting with the bot
@@ -50,11 +48,10 @@ def run():
         intents = discord.Intents.default()
         client = MissPriceWhisper(command_prefix='!', intents=intents)
         client.query_manager = query_manager
-        bot_token = os.getenv("BOT_TOKEN")
-        if bot_token is None:
+        if BOT_TOKEN is None:
             raise Exception("BOT_TOKEN not defined")
 
         init_commands(client, guild=guild, query_manager=query_manager)
-        client.run(bot_token)
+        client.run(BOT_TOKEN)
     finally:
         sql_manager.close()

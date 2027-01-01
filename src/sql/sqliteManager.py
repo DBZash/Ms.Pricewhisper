@@ -1,24 +1,23 @@
-"""@file sqliteManager.py
-@brief SQLiteManager class
-@author DBZash
-@date 2027-01-01
-@version 0.5.0
+"""
+@file: sqliteManager.py
+@brief: SQLiteManager class
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
-import os
+
 import sqlite3
 from datetime import datetime
 import sql.sqliteUtility as Util
-from dotenv import load_dotenv
+from config.configValues import DB_PATH, FRESH_GAME, HOUR
 from exception.invalidparam import InvalidParamException
 from exception.toomanyrequests import TooManyRequestsException
 from exception.unknownprovider import UnknownProviderException
 
-load_dotenv()
-realpath = os.getenv("DB_PATH")
-if realpath is None:
+if DB_PATH is None:
     raise ValueError("DB_PATH environment variable not found")
-path = realpath
+path = DB_PATH
 
 class SQLiteManager:
     """SQLiteManager class, handles writing to and reading from the database
@@ -64,7 +63,7 @@ class SQLiteManager:
         if user_data is None: # --> Insert New User
             self._execute("""INSERT INTO users VALUES (?, ?, ?, ?)""", (user_id, username, date, 1))
 
-        elif Util.delta_over_a_target(date, datetime.fromisoformat(user_data[2]), Util.HOUR): # --> Update Existing User AND reset ddos flags
+        elif Util.delta_over_a_target(date, datetime.fromisoformat(user_data[2]), HOUR): # --> Update Existing User AND reset ddos flags
            self._execute("""UPDATE users SET ddos_flags_at = 1, last_usage_at = ? WHERE user_id = ?""", (date, user_id))
 
         elif user_data[3] < 60 : # --> Update Existing User AND Increment ddos flags
@@ -110,7 +109,7 @@ class SQLiteManager:
         data = self.consult_game(game_id)
         if data is None:
             return False
-        return Util.delta_under_a_target(datetime.now(), datetime.fromisoformat(data[2]), Util.FRESH_GAME)
+        return Util.delta_under_a_target(datetime.now(), datetime.fromisoformat(data[2]), FRESH_GAME)
 
     def insert_game(self, game_id, game_title, url, price, cut, shop, voucher=None):
         date = datetime.now()

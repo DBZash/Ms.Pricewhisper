@@ -1,8 +1,9 @@
-"""@file botCommands.py
-@brief Handling of bot commands
-@author DBZash
-@date 2026-12-31
-@version 0.3.5
+"""
+@file: botCommands.py
+@brief: Handling of bot commands
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 import discord
@@ -78,7 +79,7 @@ def init_commands(client : commands.Bot, guild : discord.Object, query_manager :
                 raise ValueError("Sorry but you've already reached the maximum number of items I can track for you.\n"
                                  "Consider deleting one and I might just track this one.")
             sql_manager.create_wishlist_item(game_id=game_id, wishlist_id=wishlist_id, alert_rule_type=rule_type, threshold=threshold)
-            await interaction.followup.send(f"Got it, I'll keep an eye out on prices for **{game_title}** \n just for you :face_with_hand_over_mouth: !")
+            await interaction.followup.send(f"Got it, I'll keep an eye out on prices for **{game_title}** just for you :face_with_hand_over_mouth: !")
         await _safe_execute(interaction, action)
 
     @client.tree.command(name="unwatch", description="Ask Ms.Pricewhisper to stop watching a game for you", guild=guild)

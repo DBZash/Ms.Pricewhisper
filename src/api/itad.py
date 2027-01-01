@@ -1,18 +1,12 @@
 """
-@file itad.py
-@brief Communication with IsThereAnyDeal API
-@author DBZash
-@date 2026-09-28
-@version 0.1.1
+@file: itad.py
+@brief: Communication with IsThereAnyDeal API
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
-#Reaching for secrets
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-API_KEY = os.getenv("ITAD_API_KEY")
+from config.configValues import ITAD_API_KEY as API_KEY
 
 if API_KEY is None:
     raise Exception("ITAD_API_KEY not defined")

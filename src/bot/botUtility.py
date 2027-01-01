@@ -1,12 +1,12 @@
 """
-@file botUtility.py
-@brief Common utility functions for the bot
-@author  DBZash
-@date 2026-12-31
-@version 0.1.0
+@file: botUtility.py
+@brief: Common utility functions for the bot
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
-from bot.botValues import *
+from config.configValues import *
 
 async def send_long(send_order, text, limit=MAX_CHARACTERS):
     chunk = ""

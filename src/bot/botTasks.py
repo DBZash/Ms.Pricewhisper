@@ -1,9 +1,9 @@
 """
-@file botTasks.py
-@brief background tasks and reactions of the bot
-@author DBZash
-@date 2026-12-31
-@version 0.1.3
+@file: botTasks.py
+@brief: background tasks and reactions of the bot
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 from discord.ext import tasks, commands
@@ -25,7 +25,7 @@ def init_tasks(client : commands.Bot, query_manager : QueryManager, sql_manager 
                 pass
 
         for key in keyset:
-            lines.append(f"[{giveaways_data[key]["title"]}]({giveaways_data[key]["url"]}) can be redeemed to play on {giveaways_data[key]["store"]}")
+            lines.append(f"[{giveaways_data[key]["title"]}]({giveaways_data[key]["url"]}) can be redeemed from {giveaways_data[key]["store"]}")
             date = giveaways_data[key]["end_date"]
             if date != "N/A":
                 lines.append(f" until {date}")

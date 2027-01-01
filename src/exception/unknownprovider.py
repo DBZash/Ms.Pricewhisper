@@ -1,8 +1,9 @@
-"""@file
-@brief class for UnknownProviderException
-@author DBZash
-@date 2026-10-12
-@version 0.1.0
+"""
+@file: unknownprovider.py
+@brief: class for UnknownProviderException
+@author: DBZash
+@date: 2027-01-01
+@version: 1.0.0
 """
 
 class UnknownProviderException(Exception):
